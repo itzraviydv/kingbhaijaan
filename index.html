@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Win Platform Learning — Educational Colour Pattern Guide</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =========================================================
+       META PIXEL BASE CODE (READY TO ACTIVATE)
+       Instructions: Uncomment the script below and replace
+       'YOUR_PIXEL_ID' with your actual Meta Pixel ID.
+  ========================================================== -->
+  <!--
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" />
+  </noscript>
+  -->
+
+  <style>
+    /* Base Dark UI & Typography */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0B0F17;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Subtle Ambient Background Glow */
+    .bg-ambient {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(34, 197, 94, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 25%, rgba(234, 179, 8, 0.08), transparent 45%),
+        #0B0F17;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(19, 26, 38, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glowing Logo Ring */
+    .logo-ring {
+      box-shadow:
+        0 0 0 1px rgba(234, 179, 8, 0.35),
+        0 0 24px rgba(34, 197, 94, 0.18),
+        inset 0 0 18px rgba(255, 255, 255, 0.04);
+    }
+
+    /* Glowing Colour Dots */
+    .dot-red {
+      background: #EF4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+    }
+    .dot-green {
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+    }
+    .dot-violet {
+      background: #A855F7;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.65);
+    }
+    .dot-red-violet {
+      background: linear-gradient(135deg, #EF4444 50%, #A855F7 50%);
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.55);
+    }
+    .dot-green-violet {
+      background: linear-gradient(135deg, #22C55E 50%, #A855F7 50%);
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.55);
+    }
+
+    /* Gradient Text for Split Numbers (0 and 5) */
+    .num-red-violet {
+      background: linear-gradient(180deg, #EF4444 45%, #A855F7 55%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .num-green-violet {
+      background: linear-gradient(180deg, #22C55E 45%, #A855F7 55%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Telegram CTA Button Gradient & Subtle Hover */
+    .btn-telegram {
+      background: linear-gradient(90deg, #0088cc 0%, #00a2ed 100%);
+      box-shadow: 0 6px 20px rgba(0, 136, 204, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-telegram:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px rgba(0, 162, 237, 0.45);
+    }
+    .btn-telegram:active {
+      transform: scale(0.985);
+    }
+
+    /* Tab Transitions */
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-active {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .tab-inactive {
+      background: transparent;
+      color: #94A3B8;
+      border-color: transparent;
+    }
+    .tab-inactive:hover {
+      color: #E2E8F0;
+    }
+  </style>
+</head>
+<body class="bg-ambient min-h-screen flex justify-center items-start py-4 px-3 sm:py-6">
+
+  <!-- Main Mobile-Sized Container (Max 430px centered on desktop, full width on mobile) -->
+  <main class="w-full max-w-[430px] flex flex-col gap-3.5">
+
+    <!-- 1. TOP BRAND / LOGO AREA -->
+    <header class="flex flex-col items-center text-center pt-1">
+      <!-- Centered Circular 84x84 Logo Container -->
+      <div class="w-[84px] h-[84px] rounded-full bg-[#131A26] logo-ring flex items-center justify-center p-1.5 relative overflow-hidden">
+        <!--
+          OPTIONAL: To use your own image logo, comment out the <svg> below
+          and uncomment this <img> tag:
+          <img src="logo.png" alt="Win Platform Logo" class="w-full h-full object-cover rounded-full" />
+        -->
+        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Win Platform Logo">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="50%" stop-color="#EAB308" />
+              <stop offset="100%" stop-color="#CA8A04" />
+            </linearGradient>
+            <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4ADE80" />
+              <stop offset="100%" stop-color="#16A34A" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle inner ring -->
+          <circle cx="50" cy="50" r="46" fill="#0F1623" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.45" />
+          <!-- Geometric Crown / W Emblem -->
+          <path d="M22 36 L33 56 L50 32 L67 56 L78 36 L72 62 L28 62 Z" fill="url(#goldGrad)" />
+          <!-- Emerald Diamond Accent at Crown Peak -->
+          <polygon points="50,18 56,25 50,32 44,25" fill="url(#emeraldGrad)" />
+          <!-- Crisp WIN Typography -->
+          <text x="50" y="80" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="3">WIN</text>
+        </svg>
+      </div>
+
+      <!-- Brand Title & Educational Pill -->
+      <div class="mt-2.5 flex items-center gap-2">
+        <span class="text-sm font-bold tracking-tight text-white">Win Platform Learning</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+          Educational Guide
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. SHORT HERO SECTION -->
+    <section class="text-center px-1">
+      <h1 class="text-[21px] leading-snug font-extrabold text-white tracking-tight">
+        Colour Pattern &amp; Trend Analysis Seekhein
+      </h1>
+      <p class="mt-1.5 text-[13px] leading-relaxed text-slate-400 max-w-[360px] mx-auto">
+        Data sequences, probability basics aur pattern charts ko simple tareeke se samjhein.
+      </p>
+    </section>
+
+    <!-- 3. COLOUR WEBSITE STYLE PATTERN SECTION -->
+    <section class="glass-card rounded-2xl p-3.5 shadow-xl">
+      <!-- Card Header -->
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 class="text-xs font-bold text-slate-100 tracking-wide">Sample Pattern Chart (Demo)</h2>
+        </div>
+        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-white/10">
+          Educational View
+        </span>
+      </div>
+
+      <!-- Interactive Mini-Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0B0F17]/80 border border-white/5 mb-3" role="tablist" aria-label="Pattern Examples">
+        <button id="tab-alternating" type="button" onclick="switchPattern('alternating')" class="tab-btn tab-active text-[11px] font-semibold py-1.5 px-1.5 rounded-lg border text-center cursor-pointer">
+          Alternating (R-G)
+        </button>
+        <button id="tab-streak" type="button" onclick="switchPattern('streak')" class="tab-btn tab-inactive text-[11px] font-semibold py-1.5 px-1.5 rounded-lg border text-center cursor-pointer">
+          Streak Pattern
+        </button>
+        <button id="tab-violet" type="button" onclick="switchPattern('violet')" class="tab-btn tab-inactive text-[11px] font-semibold py-1.5 px-1.5 rounded-lg border text-center cursor-pointer">
+          Violet Mix
+        </button>
+      </div>
+
+      <!-- Quick Sequence Strip (10 Recent Demo Colour Dots) -->
+      <div class="flex items-center justify-between bg-[#0B0F17]/70 rounded-xl px-3 py-2 mb-2.5 border border-white/5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Recent Strip</span>
+        <div id="sequence-strip" class="flex items-center gap-1.5" aria-label="Recent colour sequence">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Compact 5-Row Pattern Table -->
+      <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0B0F17]/50">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-white/[0.04] text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 border-b border-white/10">
+              <th class="py-2 px-3">Period</th>
+              <th class="py-2 px-2 text-center">Number</th>
+              <th class="py-2 px-2 text-center">Size</th>
+              <th class="py-2 px-3 text-right">Colour</th>
+            </tr>
+          </thead>
+          <tbody id="pattern-table-body" class="divide-y divide-white/[0.06] text-xs">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1-Line Pattern Insight -->
+      <div class="mt-2.5 flex items-start gap-2 bg-slate-800/45 border border-white/5 rounded-xl px-2.5 py-2">
+        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p id="pattern-insight" class="text-[11px] leading-snug text-slate-300">
+          <!-- Populated dynamically via JS -->
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. COMPACT 3-POINT EDUCATIONAL SYLLABUS -->
+    <section class="glass-card rounded-2xl p-3 flex flex-col gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <span class="text-[12.5px] font-medium text-slate-200">Pattern &amp; Sequence Observation (Red/Green/Violet charts)</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-lg bg-sky-500/15 border border-sky-500/25 flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+          </svg>
+        </div>
+        <span class="text-[12.5px] font-medium text-slate-200">Basic Probability &amp; Trend Logic</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/25 flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <span class="text-[12.5px] font-medium text-slate-200">Disciplined Learning &amp; Risk Awareness</span>
+      </div>
+    </section>
+
+    <!-- 5. PRIMARY CTA BUTTON (TELEGRAM) -->
+    <section class="flex flex-col items-center">
+      <!-- Replace 'https://t.me/your_channel_link' with your actual Telegram channel URL -->
+      <a
+        href="https://t.me/your_channel_link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-telegram w-full py-3.5 px-4 rounded-xl flex items-center justify-center gap-2.5 text-white font-bold text-[14.5px] tracking-wide"
+      >
+        <!-- Telegram Paper-Plane SVG Icon -->
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+        </svg>
+        <span>Join Free Learning Channel</span>
+      </a>
+      <p class="mt-2 text-[11px] font-medium text-slate-400 text-center">
+        100% Free Educational Community &bull; No Paid Signals
+      </p>
+    </section>
+
+    <!-- 6. META-ADS-COMPLIANT FOOTER DISCLAIMER -->
+    <footer class="rounded-xl bg-[#0F1520] border border-white/[0.07] p-3 mt-0.5">
+      <p class="text-[11.5px] leading-relaxed text-[#94A3B8]">
+        <strong class="text-slate-300 font-semibold">Disclaimer:</strong> Yeh page sirf educational aur informational purpose ke liye hai. Yahan koi real-money gaming, betting, ya guaranteed income promote nahi ki jaati. Pattern charts sirf probability aur sequence samajhne ke demo examples hain. This site is not a part of Meta Platforms, Inc.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Vanilla JS for Interactive Educational Pattern Tabs -->
+  <script>
+    // Demo dataset for the 3 educational pattern examples
+    const PATTERN_DATA = {
+      alternating: {
+        strip: ['G', 'R', 'G', 'R', 'G', 'R', 'G', 'R', 'G', 'R'],
+        rows: [
+          { period: '2026120106', number: 4, size: 'Small', color: 'R' },
+          { period: '2026120105', number: 7, size: 'Big',   color: 'G' },
+          { period: '2026120104', number: 2, size: 'Small', color: 'R' },
+          { period: '2026120103', number: 9, size: 'Big',   color: 'G' },
+          { period: '2026120102', number: 6, size: 'Big',   color: 'R' }
+        ],
+        insight: 'Alternating sequence example: Red aur Green alternate hote hue dikh rahe hain — sirf study ke liye.'
+      },
+      streak: {
+        strip: ['R', 'R', 'G', 'G', 'G', 'G', 'G', 'R', 'G', 'G'],
+        rows: [
+          { period: '2026120214', number: 7, size: 'Big',   color: 'G' },
+          { period: '2026120213', number: 3, size: 'Small', color: 'G' },
+          { period: '2026120212', number: 9, size: 'Big',   color: 'G' },
+          { period: '2026120211', number: 1, size: 'Small', color: 'G' },
+          { period: '2026120210', number: 8, size: 'Big',   color: 'R' }
+        ],
+        insight: 'Streak sequence example: Lagatar 4 Green entries ka demo chart — trend observation samajhne ke liye.'
+      },
+      violet: {
+        strip: ['G', 'RV', 'R', 'G', 'GV', 'R', 'G', 'RV', 'G', 'GV'],
+        rows: [
+          { period: '2026120325', number: 5, size: 'Big',   color: 'GV' },
+          { period: '2026120324', number: 3, size: 'Small', color: 'G'  },
+          { period: '2026120323', number: 0, size: 'Small', color: 'RV' },
+          { period: '2026120322', number: 6, size: 'Big',   color: 'R'  },
+          { period: '2026120321', number: 5, size: 'Big',   color: 'GV' }
+        ],
+        insight: 'Violet mix example: Number 0 (Red+Violet) aur 5 (Green+Violet) split outcomes ko explain karta hai.'
+      }
+    };
+
+    // Helper: Return dot HTML for a given colour code
+    function getDotHTML(code, sizeClass = 'w-3 h-3') {
+      if (code === 'R')  return `<span class="${sizeClass} rounded-full dot-red inline-block"></span>`;
+      if (code === 'G')  return `<span class="${sizeClass} rounded-full dot-green inline-block"></span>`;
+      if (code === 'RV') return `<span class="${sizeClass} rounded-full dot-red-violet inline-block"></span>`;
+      if (code === 'GV') return `<span class="${sizeClass} rounded-full dot-green-violet inline-block"></span>`;
+      return `<span class="${sizeClass} rounded-full dot-violet inline-block"></span>`;
+    }
+
+    // Helper: Return styled number class based on colour code
+    function getNumberClass(code) {
+      if (code === 'R')  return 'text-red-400';
+      if (code === 'G')  return 'text-emerald-400';
+      if (code === 'RV') return 'num-red-violet';
+      if (code === 'GV') return 'num-green-violet';
+      return 'text-purple-400';
+    }
+
+    // Helper: Return colour column dots (for split Violet, show dual dots like classic charts)
+    function getTableColorHTML(code) {
+      if (code === 'RV') {
+        return `<div class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full dot-red"></span>
+                  <span class="w-3 h-3 rounded-full dot-violet"></span>
+                </div>`;
+      }
+      if (code === 'GV') {
+        return `<div class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full dot-green"></span>
+                  <span class="w-3 h-3 rounded-full dot-violet"></span>
+                </div>`;
+      }
+      return `<div class="inline-flex items-center">${getDotHTML(code, 'w-3 h-3')}</div>`;
+    }
+
+    // Render selected pattern into the UI
+    function switchPattern(patternKey) {
+      try {
+        const data = PATTERN_DATA[patternKey];
+        if (!data) return;
+
+        // 1. Update Tab States
+        ['alternating', 'streak', 'violet'].forEach((key) => {
+          const btn = document.getElementById(`tab-${key}`);
+          if (!btn) return;
+          if (key === patternKey) {
+            btn.classList.add('tab-active');
+            btn.classList.remove('tab-inactive');
+          } else {
+            btn.classList.remove('tab-active');
+            btn.classList.add('tab-inactive');
+          }
+        });
+
+        // 2. Render Quick Sequence Strip (10 dots)
+        const stripEl = document.getElementById('sequence-strip');
+        stripEl.innerHTML = data.strip.map((c) => getDotHTML(c, 'w-2.5 h-2.5')).join('');
+
+        // 3. Render 5-Row Pattern Table
+        const tbodyEl = document.getElementById('pattern-table-body');
+        tbodyEl.innerHTML = data.rows.map((row) => {
+          const sizeBadge = row.size === 'Big'
+            ? 'text-amber-300 bg-amber-500/10 border-amber-500/20'
+            : 'text-sky-300 bg-sky-500/10 border-sky-500/20';
+
+          return `
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-2 px-3 font-mono text-[11.5px] text-slate-300">${row.period}</td>
+              <td class="py-2 px-2 text-center font-extrabold text-sm ${getNumberClass(row.color)}">${row.number}</td>
+              <td class="py-2 px-2 text-center">
+                <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md border ${sizeBadge}">
+                  ${row.size}
+                </span>
+              </td>
+              <td class="py-2 px-3 text-right">${getTableColorHTML(row.color)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // 4. Update Pattern Insight
+        const insightEl = document.getElementById('pattern-insight');
+        insightEl.textContent = data.insight;
+      } catch (err) {
+        console.error('Error switching pattern:', err);
+      }
+    }
+
+    // Initialize default view on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPattern('alternating');
+    });
+  </script>
+</body>
+</html>
